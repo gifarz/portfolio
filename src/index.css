@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark: #000000;
+    --bg-light: #ececf2;
+    --surface-card: #111114;
+    --surface-card-hover: #17171c;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --accent-yellow: #ddf236;
+    --accent-lavender: #c6a7f5;
+    --accent-mint: #67f0d2;
+    --text-primary: #ffffff;
+    --text-muted: #8e8e98;
+  }
+
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', monospace;
+}
+
+/* Signature Particle-Self card surface */
+.kin-card {
+  background: rgba(17, 17, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.kin-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.kin-pill {
+  background: rgba(28, 28, 34, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Glossy shimmer highlight sweeping across action pills (Section 2) */
+@keyframes kinShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(210, 226, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: kinShimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle pulsing status dot */
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(103, 240, 210, 0.8);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 3px rgba(103, 240, 210, 0.35);
+  }
+}
+
+.status-dot {
+  animation: statusPulse 2.6s ease-in-out infinite;
+}
+
+/* Blur-to-sharp reveal utility */
+.reveal-card {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(8px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+
+/* Blinking caret for Section 2 prompt dock */
+@keyframes caretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caretBlink 1.05s step-end infinite;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
